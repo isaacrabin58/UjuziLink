@@ -1,0 +1,88 @@
+/* General page styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #222;
+}
+
+/* Header styling */
+
+header {
+    background-color: #123c35;
+    color: white;
+    padding: 25px 6%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #d5e8df;
+}
+
+/* Main section */
+
+main {
+    padding: 70px 6%;
+    text-align: center;
+}
+
+main h2 {
+    font-size: 38px;
+    color: #123c35;
+}
+
+main p {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+/* Button styling */
+
+button {
+    background-color: #16845b;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    margin: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #106b49;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 45px 5%;
+    }
+
+    main h2 {
+        font-size: 29px;
+    }
+
+    main p {
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        margin: 8px 0;
+    }
+}
