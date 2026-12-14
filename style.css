@@ -121,3 +121,55 @@ nav .signup {
     border-radius: 5px;
     font-weight: bold;
 }
+
+/* Professionals section */
+
+.professionals {
+    padding: 60px 6%;
+    text-align: center;
+}
+
+.professionals h2 {
+    color: #123c35;
+    font-size: 32px;
+}
+
+.section-intro {
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.professional-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.professional-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.professional-card h3 {
+    color: #123c35;
+}
+
+.professional-card p {
+    line-height: 1.6;
+}
+
+.professional-card button {
+    width: 100%;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .professional-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
