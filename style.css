@@ -226,3 +226,51 @@ nav .signup {
     }
 
 }
+
+/* Employer Section */
+
+.employers {
+    padding: 60px 6%;
+    text-align: center;
+    background-color: #f5f7fa;
+}
+
+.employers h2 {
+    color: #123c35;
+    font-size: 32px;
+}
+
+.employer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.employer-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.employer-card h3 {
+    color: #123c35;
+}
+
+.employer-card p {
+    line-height: 1.6;
+}
+
+.employer-card button {
+    width: 100%;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+
+    .employer-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
