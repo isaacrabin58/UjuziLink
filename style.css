@@ -173,3 +173,56 @@ nav .signup {
     }
 
 }
+
+/* Opportunities Section */
+
+.opportunities {
+    padding: 60px 6%;
+    text-align: center;
+    background-color: #eaf1ef;
+}
+
+.opportunities h2 {
+    color: #123c35;
+    font-size: 32px;
+}
+
+.opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.opportunity-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.opportunity-card h3 {
+    color: #123c35;
+}
+
+.opportunity-card p {
+    line-height: 1.6;
+}
+
+.opportunity-card .company {
+    font-weight: bold;
+    color: #16845b;
+}
+
+.opportunity-card button {
+    width: 100%;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+
+    .opportunity-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
