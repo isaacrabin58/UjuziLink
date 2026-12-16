@@ -36,3 +36,28 @@ if (experience >= 2 && available && (hasPython || hasJavaScript)) {
 } else {
     console.log("Not qualified");
 }
+
+
+const ujuziProfessionals = [
+    {
+        name: "Rabin",
+        profession: "Agricultural Biotechnologist",
+        location: "Nairobi",
+        skills: ["Crop Protection", "Python", "Soil Science"],
+        experience: 3
+    },
+    {
+        name: "James",
+        profession: "Software Developer",
+        location: "Nakuru",
+        skills: ["JavaScript", "Python", "Web Development"],
+        experience: 4
+    },
+    {
+        name: "Mary",
+        profession: "Electrical Technician",
+        location: "Kisumu",
+        skills: ["Electrical Installation", "Maintenance"],
+        experience: 5
+    }
+];
