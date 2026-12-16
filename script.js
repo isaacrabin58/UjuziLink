@@ -24,3 +24,15 @@ function calculateProfileScore(skills, experience, qualifications) {
 let score = calculateProfileScore(4, 3, 2);
 
 console.log(score);
+
+
+let experience = 3;
+let hasPython = false;
+let hasJavaScript = true;
+let available = true;
+
+if (experience >= 2 && available && (hasPython || hasJavaScript)) {
+    console.log("Qualified");
+} else {
+    console.log("Not qualified");
+}
