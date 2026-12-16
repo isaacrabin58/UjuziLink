@@ -62,11 +62,13 @@ const ujuziProfessionals = [
     }
 ];
 
-function displayProfessionals() {
+function displayProfessionals(professionals) {
 
     const container = document.getElementById("professional-list");
 
-    for (let professional of ujuziProfessionals) {
+    container.innerHTML = "";
+
+    for (let professional of professionals) {
 
         container.innerHTML += `
             <div class="professional-card">
@@ -80,4 +82,25 @@ function displayProfessionals() {
     }
 }
 
-displayProfessionals();
+
+// Search function
+function searchProfessionals() {
+
+    const searchInput = document.getElementById("professional-search").value.toLowerCase();
+
+    const results = ujuziProfessionals.filter(function(professional) {
+
+        return (
+            professional.name.toLowerCase().includes(searchInput) ||
+            professional.profession.toLowerCase().includes(searchInput) ||
+            professional.skills.join(" ").toLowerCase().includes(searchInput)
+        );
+
+    });
+
+    displayProfessionals(results);
+}
+
+
+// Display all professionals when the page loads
+displayProfessionals(ujuziProfessionals);
