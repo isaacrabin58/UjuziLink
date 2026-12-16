@@ -109,3 +109,5 @@ function searchProfessionals() {
 
 // Display all professionals when the page loads
 displayProfessionals(ujuziProfessionals);
+
+document.getElementById("professional-search").addEventListener("input", searchProfessionals);
