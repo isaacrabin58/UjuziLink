@@ -93,6 +93,8 @@ function searchProfessionals() {
 
     const searchInput = document.getElementById("professional-search").value.toLowerCase();
 
+    const selectedSkill = document.getElementById("skill-filter").value;
+
     const results = ujuziProfessionals.filter(function(professional) {
 
         return (
