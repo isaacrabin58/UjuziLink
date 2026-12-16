@@ -117,3 +117,5 @@ function searchProfessionals() {
 displayProfessionals(ujuziProfessionals);
 
 document.getElementById("professional-search").addEventListener("input", searchProfessionals);
+
+document.getElementById("skill-filter").addEventListener("change", searchProfessionals);
