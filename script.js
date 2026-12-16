@@ -98,12 +98,16 @@ function searchProfessionals() {
     const results = ujuziProfessionals.filter(function(professional) {
 
         return (
-            professional.name.toLowerCase().includes(searchInput) ||
-            professional.profession.toLowerCase().includes(searchInput) ||
-            professional.skills.join(" ").toLowerCase().includes(searchInput)
-        );
-
-    });
+    (
+        professional.name.toLowerCase().includes(searchInput) ||
+        professional.profession.toLowerCase().includes(searchInput) ||
+        professional.skills.join(" ").toLowerCase().includes(searchInput)
+    ) &&
+    (
+        selectedSkill === "" ||
+        professional.skills.includes(selectedSkill)
+    )
+);
 
     displayProfessionals(results);
 }
