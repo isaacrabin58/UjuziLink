@@ -61,3 +61,23 @@ const ujuziProfessionals = [
         experience: 5
     }
 ];
+
+function displayProfessionals() {
+
+    const container = document.getElementById("professional-list");
+
+    for (let professional of ujuziProfessionals) {
+
+        container.innerHTML += `
+            <div class="professional-card">
+                <h3>${professional.name}</h3>
+                <p>${professional.profession}</p>
+                <p>Location: ${professional.location}</p>
+                <p>Experience: ${professional.experience} years</p>
+                <p>Skills: ${professional.skills.join(", ")}</p>
+            </div>
+        `;
+    }
+}
+
+displayProfessionals();
