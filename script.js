@@ -68,6 +68,11 @@ function displayProfessionals(professionals) {
 
     container.innerHTML = "";
 
+if (professionals.length === 0) {
+    container.innerHTML = "<p>No professionals found. Try another search.</p>";
+    return;
+}
+
     for (let professional of professionals) {
 
         container.innerHTML += `
