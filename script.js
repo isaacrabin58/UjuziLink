@@ -129,6 +129,12 @@ function viewProfile(name) {
 
             <p><strong>Experience:</strong> ${professional.experience} years</p>
 
+
+            <p><strong>Qualifications:</strong> ${professional.qualifications}</p>
+
+            <p><strong>Availability:</strong> 
+    ${professional.available ? "Available" : "Not currently available"}
+</p>
             <p><strong>Skills:</strong> ${professional.skills.join(", ")}</p>
 
             <button onclick="document.getElementById('professional-details').innerHTML = ''">
