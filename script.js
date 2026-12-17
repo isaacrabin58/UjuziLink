@@ -105,6 +105,33 @@ function displayProfessionals(professionals) {
     }
 }
 
+function viewProfile(name) {
+
+    const professional = ujuziProfessionals.find(function(person) {
+        return person.name === name;
+    });
+
+    const details = document.getElementById("professional-details");
+
+    details.innerHTML = `
+        <div class="professional-card">
+            <h2>${professional.name}'s Profile</h2>
+
+            <p><strong>Profession:</strong> ${professional.profession}</p>
+
+            <p><strong>Location:</strong> ${professional.location}</p>
+
+            <p><strong>Experience:</strong> ${professional.experience} years</p>
+
+            <p><strong>Skills:</strong> ${professional.skills.join(", ")}</p>
+
+            <button onclick="document.getElementById('professional-details').innerHTML = ''">
+                Close Profile
+            </button>
+        </div>
+    `;
+}
+
 
 // ==========================================
 // PART 4: SEARCH AND SKILL FILTERING
