@@ -56,6 +56,8 @@ const ujuziProfessionals = [
     experience: 3,
     qualifications: "BSc Agriculture and Biotechnology",
     available: true
+portfolio: [
+    "https://github.com/isaacrabin58"]
 },
   {
     name: "James",
@@ -65,6 +67,7 @@ const ujuziProfessionals = [
     experience: 4,
     qualifications: "Diploma in Software Development",
     available: true
+portfolio: []
 },
    {
     name: "Mary",
@@ -74,6 +77,7 @@ const ujuziProfessionals = [
     experience: 5,
     qualifications: "Diploma in Electrical Engineering",
     available: false
+portfolio: []
 }
 ];
 
