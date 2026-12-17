@@ -141,6 +141,16 @@ function viewProfile(name) {
 </p>
             <p><strong>Skills:</strong> ${professional.skills.join(", ")}</p>
 
+<h3>Portfolio</h3>
+
+${
+    professional.portfolio.length > 0
+    ? professional.portfolio.map(function(link) {
+        return `<p><a href="${link}" target="_blank">View Portfolio</a></p>`;
+    }).join("")
+    : "<p>No portfolio available yet.</p>"
+}
+
             <button onclick="document.getElementById('professional-details').innerHTML = ''">
                 Close Profile
             </button>
