@@ -149,10 +149,18 @@ function viewProfile(name) {
 <h3>Portfolio</h3>
 
 ${
-    professional.portfolio.length > 0
-    ? professional.portfolio.map(function(link) {
-        return `<p><a href="${link}" target="_blank">View Portfolio</a></p>`;
-    }).join("")
+    professional.portfolio.map(function(item) {
+    return `
+        <div class="portfolio-item">
+            <h4>${item.title}</h4>
+            <p>${item.description}</p>
+            <p>Type: ${item.type}</p>
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer">
+                View Project
+            </a>
+        </div>
+    `;
+}).join("")
     : "<p>No portfolio available yet.</p>"
 }
 
