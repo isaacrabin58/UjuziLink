@@ -96,6 +96,10 @@ function displayProfessionals(professionals) {
                 <p>Location: ${professional.location}</p>
                 <p>Experience: ${professional.experience} years</p>
                 <p>Skills: ${professional.skills.join(", ")}</p>
+                
+                <button onclick="viewProfile('${professional.name}')">
+    View Profile
+</button>
             </div>
         `;
     }
