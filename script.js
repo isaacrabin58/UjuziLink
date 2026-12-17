@@ -57,7 +57,12 @@ const ujuziProfessionals = [
     qualifications: "BSc Agriculture and Biotechnology",
     available: true,
 portfolio: [
-    "https://github.com/isaacrabin58"]
+    {
+        title: "Farm Profit Calculator",
+        description: "A Python application for calculating farm profitability.",
+        type: "Project",
+        link: "https://github.com/isaacrabin58"
+    }]
 },
   {
     name: "James",
