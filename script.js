@@ -130,6 +130,11 @@ if (experience >= 2 && available && (hasPython || hasJavaScript)) {
 }
 
 
+
+// 1. Your JavaScript learning exercises
+// Keep these ONCE.
+
+// 2. UjuziLink professional data
 const ujuziProfessionals = [
     {
         name: "Rabin",
@@ -154,16 +159,17 @@ const ujuziProfessionals = [
     }
 ];
 
+// 3. Display professionals
 function displayProfessionals(professionals) {
 
     const container = document.getElementById("professional-list");
 
     container.innerHTML = "";
 
-if (professionals.length === 0) {
-    container.innerHTML = "<p>No professionals found. Try another search.</p>";
-    return;
-}
+    if (professionals.length === 0) {
+        container.innerHTML = "<p>No professionals found. Try another search.</p>";
+        return;
+    }
 
     for (let professional of professionals) {
 
@@ -179,8 +185,7 @@ if (professionals.length === 0) {
     }
 }
 
-
-// Search function
+// 4. Search and skill filtering
 function searchProfessionals() {
 
     const searchInput = document.getElementById("professional-search").value.toLowerCase();
@@ -190,31 +195,26 @@ function searchProfessionals() {
     const results = ujuziProfessionals.filter(function(professional) {
 
         return (
-    (
-        professional.name.toLowerCase().includes(searchInput) ||
-        professional.profession.toLowerCase().includes(searchInput) ||
-        professional.skills.join(" ").toLowerCase().includes(searchInput)
-    ) &&
-    (
-        selectedSkill === "" ||
-        professional.skills.includes(selectedSkill)
-    )
-);
+            (
+                professional.name.toLowerCase().includes(searchInput) ||
+                professional.profession.toLowerCase().includes(searchInput) ||
+                professional.skills.join(" ").toLowerCase().includes(searchInput)
+            ) &&
+            (
+                selectedSkill === "" ||
+                professional.skills.includes(selectedSkill)
+            )
+        );
+
+    });
 
     displayProfessionals(results);
 }
 
-
-// Display all professionals when the page loads
+// 5. Initial display
 displayProfessionals(ujuziProfessionals);
 
-document.getElementById("professional-search").addEventListener("input", searchProfessionals);
-
-document.getElementById("skill-filter").addEventListener("change", searchProfessionals);
-
-// Display all professionals when the page loads
-displayProfessionals(ujuziProfessionals);
-
+// 6. Event listeners
 document.getElementById("professional-search").addEventListener("input", searchProfessionals);
 
 document.getElementById("skill-filter").addEventListener("change", searchProfessionals);
