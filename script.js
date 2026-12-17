@@ -55,7 +55,7 @@ const ujuziProfessionals = [
     skills: ["Crop Protection", "Python", "Soil Science"],
     experience: 3,
     qualifications: "BSc Agriculture and Biotechnology",
-    available: true
+    available: true,
 portfolio: [
     "https://github.com/isaacrabin58"]
 },
@@ -66,7 +66,7 @@ portfolio: [
     skills: ["JavaScript", "Python", "Web Development"],
     experience: 4,
     qualifications: "Diploma in Software Development",
-    available: true
+    available: true,
 portfolio: []
 },
    {
@@ -76,7 +76,7 @@ portfolio: []
     skills: ["Electrical Installation", "Maintenance"],
     experience: 5,
     qualifications: "Diploma in Electrical Engineering",
-    available: false
+    available: false,
 portfolio: []
 }
 ];
