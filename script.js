@@ -147,20 +147,20 @@ function viewProfile(name) {
             <p><strong>Skills:</strong> ${professional.skills.join(", ")}</p>
 
 <h3>Portfolio</h3>
-
 ${
-    professional.portfolio.map(function(item) {
-    return `
-        <div class="portfolio-item">
-            <h4>${item.title}</h4>
-            <p>${item.description}</p>
-            <p>Type: ${item.type}</p>
-            <a href="${item.link}" target="_blank" rel="noopener noreferrer">
-                View Project
-            </a>
-        </div>
-    `;
-}).join("")
+    professional.portfolio.length > 0
+    ? professional.portfolio.map(function(item) {
+        return `
+            <div class="portfolio-item">
+                <h4>${item.title}</h4>
+                <p>${item.description}</p>
+                <p>Type: ${item.type}</p>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer">
+                    View Project
+                </a>
+            </div>
+        `;
+    }).join("")
     : "<p>No portfolio available yet.</p>"
 }
 
