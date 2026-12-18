@@ -27,8 +27,8 @@
             <a href="#professionals">Find Talent</a>
             <a href="#opportunities">Find Jobs</a>
             <a href="#employers">Employers</a>
-            <a href="#login.html">Login</a>
-            <a href="#register.html">Sign Up</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Sign Up</a>
         </nav>
 
     </div>
@@ -44,9 +44,13 @@
             experience and connect with employers.
         </p>
 
-        <button>Find Opportunities</button>
+        <button onclick="document.getElementById('opportunities').scrollIntoView({behavior:'smooth'})">
+    Find Opportunities
+</button>
 
-        <button>Hire Professionals</button>
+<button onclick="document.getElementById('professionals').scrollIntoView({behavior:'smooth'})">
+    Hire Professionals
+</button>
 
 <section id="professionals" class="professionals">
 
@@ -55,6 +59,7 @@
     <p class="section-intro">
         Find people with the skills and experience
         your organisation needs.
+    </p>
 
     <div class="search-container">
     <input
@@ -78,7 +83,7 @@
 </select>
     <div id="professional-list" class="professional-grid"></div>
     <div id="professional-details"></div>
-    </p>
+    
 
     
 
