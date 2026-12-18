@@ -175,7 +175,10 @@
 <p id="posting-message"></p>
 
 </main><script>
-
+    
+document.getElementById("deadline").min =
+    new Date().toISOString().split("T")[0];
+    
     document.getElementById("opportunity-form")
         .addEventListener("submit", function(event) {
 
