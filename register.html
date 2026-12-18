@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | UjuziLink</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .registration-container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .registration-container h2 {
+            text-align: center;
+        }
+
+        .registration-form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .registration-form input,
+        .registration-form select,
+        .registration-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        .registration-form button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            cursor: pointer;
+        }
+
+        .role-section {
+            display: none;
+        }
+
+        .back-home {
+            text-align: center;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>UjuziLink</h1>
+        <p>Skills. Opportunities. Connections.</p>
+    </header>
+
+    <main class="registration-container">
+
+        <h2>Create Your Account</h2>
+
+        <p>Join UjuziLink and connect with opportunities.</p>
+
+        <form class="registration-form" id="registration-form">
+
+            <label for="account-type">I want to register as:</label>
+
+            <select id="account-type" required>
+                <option value="">Select account type</option>
+                <option value="professional">Professional</option>
+                <option value="employer">Employer</option>
+            </select>
+
+            <div id="professional-section" class="role-section">
+
+                <h3>Professional Information</h3>
+
+                <label for="professional-name">Full Name</label>
+                <input type="text" id="professional-name">
+
+                <label for="professional-email">Email Address</label>
+                <input type="email" id="professional-email">
+
+                <label for="professional-location">Location</label>
+                <input type="text" id="professional-location">
+
+                <label for="profession">Profession</label>
+                <input type="text" id="profession"
+                    placeholder="e.g. Agricultural Biotechnologist">
+
+                <label for="skills">Skills</label>
+                <textarea id="skills"
+                    placeholder="List your skills"></textarea>
+
+                <label for="experience">Years of Experience</label>
+                <input type="number" id="experience" min="0">
+
+                <label for="qualifications">Qualifications</label>
+                <textarea id="qualifications"></textarea>
+
+            </div>
+
+            <div id="employer-section" class="role-section">
+
+                <h3>Employer Information</h3>
+
+                <label for="employer-name">Contact Person's Name</label>
+                <input type="text" id="employer-name">
+
+                <label for="organisation">Organisation Name</label>
+                <input type="text" id="organisation">
+
+                <label for="employer-email">Email Address</label>
+                <input type="email" id="employer-email">
+
+                <label for="employer-location">Organisation Location</label>
+                <input type="text" id="employer-location">
+
+                <label for="organisation-type">Organisation Type</label>
+                <select id="organisation-type">
+                    <option value="">Select type</option>
+                    <option>Company</option>
+                    <option>NGO</option>
+                    <option>Government Institution</option>
+                    <option>Individual Employer</option>
+                    <option>Other</option>
+                </select>
+
+            </div>
+
+            <div id="password-section" class="role-section">
+
+                <h3>Account Security</h3>
+
+                <label for="password">Password</label>
+                <input type="password" id="password">
+
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password">
+
+                <button type="submit">Create Account</button>
+
+            </div>
+
+        </form>
+
+        <p id="registration-message"></p>
+
+        <p class="back-home">
+            <a href="index.html">Back to Home</a>
+        </p>
+
+    </main>
+
+    <script>
+        const accountType = document.getElementById("account-type");
+
+        const professionalSection =
+            document.getElementById("professional-section");
+
+        const employerSection =
+            document.getElementById("employer-section");
+
+        const passwordSection =
+            document.getElementById("password-section");
+
+        accountType.addEventListener("change", function() {
+
+            professionalSection.style.display = "none";
+            employerSection.style.display = "none";
+            passwordSection.style.display = "none";
+
+            if (this.value === "professional") {
+                professionalSection.style.display = "block";
+                passwordSection.style.display = "block";
+            }
+
+            if (this.value === "employer") {
+                employerSection.style.display = "block";
+                passwordSection.style.display = "block";
+            }
+
+        });
+
+        document.getElementById("registration-form")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                document.getElementById("registration-message")
+                    .textContent =
+                    "Registration interface completed. Account creation will be enabled when the backend is connected.";
+
+            });
+    </script>
+
+</body>
+</html>
