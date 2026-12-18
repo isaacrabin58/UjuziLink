@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Post an Opportunity | UjuziLink</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+    .posting-container {
+        max-width: 850px;
+        margin: 35px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .posting-container h2 {
+        color: #123c35;
+    }
+
+    .posting-form label {
+        display: block;
+        margin-top: 18px;
+        font-weight: bold;
+    }
+
+    .posting-form input,
+    .posting-form select,
+    .posting-form textarea {
+        width: 100%;
+        padding: 12px;
+        margin-top: 7px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .posting-form textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .posting-form button {
+        margin-top: 25px;
+        padding: 13px 25px;
+        cursor: pointer;
+    }
+
+    .form-section {
+        margin-top: 30px;
+        padding-top: 15px;
+        border-top: 1px solid #ddd;
+    }
+
+    #posting-message {
+        margin-top: 20px;
+        color: #16845b;
+        font-weight: bold;
+    }
+</style>
+
+</head><body><header><div class="header-container">
+
+    <div class="brand">
+        <h1>UjuziLink</h1>
+        <p>Skills. Opportunities. Connections.</p>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="employer-dashboard.html">Dashboard</a>
+        <a href="login.html">Logout</a>
+    </nav>
+
+</div>
+
+</header><main class="posting-container"><h2>Post an Opportunity</h2>
+
+<p>
+    Connect with skilled professionals by publishing
+    your employment or service opportunity.
+</p>
+
+<form class="posting-form" id="opportunity-form">
+
+    <div class="form-section">
+
+        <h3>1. Opportunity Information</h3>
+
+        <label for="job-title">Opportunity Title</label>
+        <input type="text" id="job-title" required
+            placeholder="e.g. Agricultural Field Officer">
+
+        <label for="organisation">Organisation Name</label>
+        <input type="text" id="organisation" required>
+
+        <label for="opportunity-type">Opportunity Type</label>
+        <select id="opportunity-type" required>
+            <option value="">Select opportunity type</option>
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Internship</option>
+            <option>Contract</option>
+            <option>Freelance</option>
+            <option>Volunteer</option>
+        </select>
+
+        <label for="work-arrangement">Work Arrangement</label>
+        <select id="work-arrangement" required>
+            <option value="">Select arrangement</option>
+            <option>On-site</option>
+            <option>Remote</option>
+            <option>Hybrid</option>
+        </select>
+
+        <label for="location">Location</label>
+        <input type="text" id="location" required
+            placeholder="e.g. Nairobi, Kenya">
+
+    </div>
+
+    <div class="form-section">
+
+        <h3>2. Opportunity Description</h3>
+
+        <label for="description">Description</label>
+        <textarea id="description" required
+            placeholder="Describe the opportunity..."></textarea>
+
+        <label for="responsibilities">Responsibilities</label>
+        <textarea id="responsibilities" required
+            placeholder="Describe the expected duties..."></textarea>
+
+        <label for="skills">Required Skills</label>
+        <textarea id="skills" required
+            placeholder="List the required skills..."></textarea>
+
+        <label for="qualifications">Qualifications</label>
+        <textarea id="qualifications"
+            placeholder="List academic or professional requirements..."></textarea>
+
+    </div>
+
+    <div class="form-section">
+
+        <h3>3. Requirements and Compensation</h3>
+
+        <label for="experience">Required Experience (Years)</label>
+        <input type="number" id="experience"
+            min="0" value="0" required>
+
+        <label for="salary">Salary / Compensation</label>
+        <input type="text" id="salary"
+            placeholder="e.g. KSh 30,000 - 45,000 per month">
+
+        <label for="deadline">Application Deadline</label>
+        <input type="date" id="deadline" required>
+
+    </div>
+
+    <div class="form-section">
+
+        <h3>4. Application Contact</h3>
+
+        <label for="contact-email">Recruitment Contact Email</label>
+        <input type="email" id="contact-email" required>
+
+    </div>
+
+    <button type="submit">Submit Opportunity</button>
+
+</form>
+
+<p id="posting-message"></p>
+
+</main><script>
+
+    document.getElementById("opportunity-form")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            document.getElementById("posting-message")
+                .textContent =
+                "Opportunity details captured successfully. Publishing will be enabled when the backend is connected.";
+
+            this.reset();
+
+        });
+
+</script></body>
+</html>
