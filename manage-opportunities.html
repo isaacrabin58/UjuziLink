@@ -227,45 +227,40 @@ function toggleStatus(button) {
     }
 
     }
-    function editOpportunity(button) {
+    let currentEditingCard = null;
+
+function editOpportunity(button) {
 
     const card = button.closest(".opportunity-card");
 
-    const title = card.querySelector("h3");
+    currentEditingCard = card;
+
     const paragraphs = card.querySelectorAll("p");
 
-    const newTitle = prompt("Enter opportunity title:", title.textContent);
+    document.getElementById("edit-title").value =
+        card.querySelector("h3").textContent;
 
-    if (newTitle === null || newTitle.trim() === "") {
-        return;
-    }
+    document.getElementById("edit-organisation").value =
+        paragraphs[0].textContent.replace("Organisation:", "").trim();
 
-    const newOrganisation = prompt(
-        "Enter organisation name:",
-        paragraphs[0].textContent.replace("Organisation:", "").trim()
-    );
+    document.getElementById("edit-location").value =
+        paragraphs[1].textContent.replace("Location:", "").trim();
 
-    if (newOrganisation === null || newOrganisation.trim() === "") {
-        return;
-    }
+    const currentType =
+        paragraphs[2].textContent.replace("Type:", "").trim();
 
-    const newLocation = prompt(
-        "Enter location:",
-        paragraphs[1].textContent.replace("Location:", "").trim()
-    );
+    document.getElementById("edit-type").value = currentType;
 
-    if (newLocation === null || newLocation.trim() === "") {
-        return;
-    }
+    const editSection = document.getElementById("edit-section");
 
-    title.textContent = newTitle.trim();
+    editSection.style.display = "block";
 
-    paragraphs[0].innerHTML = "<strong>Organisation:</strong> " + newOrganisation.trim();
+    editSection.scrollIntoView({
+        behavior: "smooth"
+    });
 
-    paragraphs[1].innerHTML = "<strong>Location:</strong> " + newLocation.trim();
-
-    }
-
+}
+    
 </script>
 </body>
 </html>
