@@ -1,1 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Opportunities | UjuziLink</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .manage-container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .manage-header {
+            background: #123c35;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .opportunity-card {
+            background: white;
+            padding: 22px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .opportunity-card h3 {
+            color: #16845b;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #16845b;
+        }
+
+        .opportunity-card button {
+            margin: 10px 8px 0 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #16845b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .manage-container {
+                padding: 12px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+
+        <div class="brand">
+            <h1>UjuziLink</h1>
+            <p>Skills. Opportunities. Connections.</p>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="employer-dashboard.html">Dashboard</a>
+            <a href="login.html">Logout</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="manage-container">
+
+    <section class="manage-header">
+
+        <h2>Manage Opportunities</h2>
+
+        <p>Monitor and manage your published employment opportunities.</p>
+
+    </section>
+
+    <a href="employer-dashboard.html" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <section id="opportunity-list">
+
+        <div class="opportunity-card">
+
+            <h3>Agricultural Field Officer</h3>
+
+            <p><strong>Organisation:</strong> Green Farms Ltd</p>
+
+            <p><strong>Location:</strong> Nakuru</p>
+
+            <p><strong>Type:</strong> Full-time</p>
+
+            <p>Status: <span class="status">Open</span></p>
+
+            <button>Edit Opportunity</button>
+
+            <button>Close Opportunity</button>
+
+            <button>Delete Opportunity</button>
+
+        </div>
+
+        <div class="opportunity-card">
+
+            <h3>Junior Python Developer</h3>
+
+            <p><strong>Organisation:</strong> Tech Solutions Ltd</p>
+
+            <p><strong>Location:</strong> Nairobi</p>
+
+            <p><strong>Type:</strong> Internship</p>
+
+            <p>Status: <span class="status">Open</span></p>
+
+            <button>Edit Opportunity</button>
+
+            <button>Close Opportunity</button>
+
+            <button>Delete Opportunity</button>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
