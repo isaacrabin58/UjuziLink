@@ -96,6 +96,43 @@
 
     <section id="opportunity-list">
 
+        <section id="edit-section" style="display: none;">
+
+    <h2>Edit Opportunity</h2>
+
+    <form id="edit-form">
+
+        <label>Opportunity Title</label>
+        <input type="text" id="edit-title" required>
+
+        <label>Organisation</label>
+        <input type="text" id="edit-organisation" required>
+
+        <label>Location</label>
+        <input type="text" id="edit-location" required>
+
+        <label>Opportunity Type</label>
+        <select id="edit-type" required>
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Internship</option>
+            <option>Contract</option>
+            <option>Freelance</option>
+            <option>Volunteer</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+
+        <button type="button" onclick="cancelEdit()">
+            Cancel
+        </button>
+
+    </form>
+
+</section>
+
         <div class="opportunity-card">
 
             <h3>Agricultural Field Officer</h3>
