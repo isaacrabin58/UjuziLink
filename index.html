@@ -61,32 +61,41 @@
         your organisation needs.
     </p>
 
+    <div class="professional-search-panel">
+
     <div class="search-container">
-    <input
-        type="search"
-        id="professional-search"
-        placeholder="Search by name, profession or skills..."
-    >
-    <button onclick="searchProfessionals()">Search</button>
+
+        <input
+            type="search"
+            id="professional-search"
+            placeholder="Search professionals, skills or professions..."
+        >
+
+        <button onclick="searchProfessionals()">
+            Search
+        </button>
+
+    </div>
+
+    <div class="filter-container">
+
+        <label for="skill-filter">Filter by skill:</label>
+
+        <select id="skill-filter">
+            <option value="">All skills</option>
+            <option value="Python">Python</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Soil Science">Soil Science</option>
+            <option value="Crop Protection">Crop Protection</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Electrical Installation">Electrical Installation</option>
+            <option value="Maintenance">Maintenance</option>
+        </select>
+
+    </div>
+
 </div>
-
-
-<select id="skill-filter">
-    <option value="">All skills</option>
-    <option value="Python">Python</option>
-    <option value="JavaScript">JavaScript</option>
-    <option value="Soil Science">Soil Science</option>
-    <option value="Crop Protection">Crop Protection</option>
-    <option value="Web Development">Web Development</option>
-    <option value="Electrical Installation">Electrical Installation</option>
-    <option value="Maintenance">Maintenance</option>
-</select>
-    <div id="professional-list" class="professional-grid"></div>
-    <div id="professional-details"></div>
-    
-
-    
-
+        
 </section>
 
 <!-- Opportunities Section -->
