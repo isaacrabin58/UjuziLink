@@ -190,6 +190,44 @@ function toggleStatus(button) {
     }
 
     }
+    function editOpportunity(button) {
+
+    const card = button.closest(".opportunity-card");
+
+    const title = card.querySelector("h3");
+    const paragraphs = card.querySelectorAll("p");
+
+    const newTitle = prompt("Enter opportunity title:", title.textContent);
+
+    if (newTitle === null || newTitle.trim() === "") {
+        return;
+    }
+
+    const newOrganisation = prompt(
+        "Enter organisation name:",
+        paragraphs[0].textContent.replace("Organisation:", "").trim()
+    );
+
+    if (newOrganisation === null || newOrganisation.trim() === "") {
+        return;
+    }
+
+    const newLocation = prompt(
+        "Enter location:",
+        paragraphs[1].textContent.replace("Location:", "").trim()
+    );
+
+    if (newLocation === null || newLocation.trim() === "") {
+        return;
+    }
+
+    title.textContent = newTitle.trim();
+
+    paragraphs[0].innerHTML = "<strong>Organisation:</strong> " + newOrganisation.trim();
+
+    paragraphs[1].innerHTML = "<strong>Location:</strong> " + newLocation.trim();
+
+    }
 
 </script>
 </body>
