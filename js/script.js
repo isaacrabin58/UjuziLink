@@ -139,14 +139,25 @@ function viewProfile(name) {
     details.innerHTML = `
 
         <div class="profile-details-card">
+        
+<div class="profile-header">
 
-            <div class="profile-header">
+    <div class="profile-identity">
 
-                <div>
-                    <h2>${professional.name}</h2>
-                    <h3>${professional.profession}</h3>
-                    <p>${professional.location}</p>
-                </div>
+        <img
+            src="${professional.photo || 'images/default-profile.png'}"
+            alt="${professional.name}"
+            class="profile-photo"
+        >
+
+        <div>
+            <h2>${professional.name}</h2>
+            <h3>${professional.profession}</h3>
+            <p>${professional.location}</p>
+        </div>
+
+    </div>
+            
 
                 <span class="availability-badge ${professional.available ? 'available' : 'unavailable'}">
                     ${professional.available ? "Available" : "Not Available"}
