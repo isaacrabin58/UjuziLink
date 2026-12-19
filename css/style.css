@@ -451,3 +451,23 @@ nav .signup {
         grid-template-columns: 1fr;
     }
 }
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.profile-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #16845b;
+}
+
+@media(max-width: 600px) {
+    .profile-identity {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
