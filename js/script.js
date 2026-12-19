@@ -128,46 +128,95 @@ function viewProfile(name) {
 
     const details = document.getElementById("professional-details");
 
+    if (!professional) {
+        details.innerHTML = "<p>Professional not found.</p>";
+        return;
+    }
+
     details.innerHTML = `
-        <div class="professional-card">
-            <h2>${professional.name}'s Profile</h2>
 
-            <p><strong>Profession:</strong> ${professional.profession}</p>
+        <div class="profile-details-card">
 
-            <p><strong>Location:</strong> ${professional.location}</p>
+            <div class="profile-header">
 
-            <p><strong>Experience:</strong> ${professional.experience} years</p>
+                <div>
+                    <h2>${professional.name}</h2>
+                    <h3>${professional.profession}</h3>
+                    <p>${professional.location}</p>
+                </div>
 
+                <span class="availability-badge ${professional.available ? 'available' : 'unavailable'}">
+                    ${professional.available ? "Available" : "Not Available"}
+                </span>
 
-            <p><strong>Qualifications:</strong> ${professional.qualifications}</p>
-
-            <p><strong>Availability:</strong> 
-    ${professional.available ? "Available" : "Not currently available"}
-</p>
-            <p><strong>Skills:</strong> ${professional.skills.join(", ")}</p>
-
-<h3>Portfolio</h3>
-${
-    professional.portfolio.length > 0
-    ? professional.portfolio.map(function(item) {
-        return `
-            <div class="portfolio-item">
-                <h4>${item.title}</h4>
-                <p>${item.description}</p>
-                <p>Type: ${item.type}</p>
-                <a href="${item.link}" target="_blank" rel="noopener noreferrer">
-                    View Project
-                </a>
             </div>
-        `;
-    }).join("")
-    : "<p>No portfolio available yet.</p>"
-}
+
+            <div class="profile-information">
+
+                <div class="profile-info-item">
+                    <h4>Experience</h4>
+                    <p>${professional.experience} years</p>
+                </div>
+
+                <div class="profile-info-item">
+                    <h4>Qualifications</h4>
+                    <p>${professional.qualifications}</p>
+                </div>
+
+            </div>
+
+            <div class="profile-skills">
+
+                <h3>Professional Skills</h3>
+
+                <div class="skill-tags">
+
+                    ${professional.skills.map(function(skill) {
+                        return `<span class="skill-tag">${skill}</span>`;
+                    }).join("")}
+
+                </div>
+
+            </div>
+
+            <div class="profile-portfolio">
+
+                <h3>Portfolio & Demonstrated Work</h3>
+
+                ${
+                    professional.portfolio.length > 0
+                    ? professional.portfolio.map(function(item) {
+
+                        return `
+
+                            <div class="portfolio-item">
+
+                                <h4>${item.title}</h4>
+
+                                <p>${item.description}</p>
+
+                                <p><strong>Type:</strong> ${item.type}</p>
+
+                                <a href="${item.link}" target="_blank" rel="noopener noreferrer">
+                                    View Project →
+                                </a>
+
+                            </div>
+
+                        `;
+
+                    }).join("")
+                    : "<p>No portfolio available yet.</p>"
+                }
+
+            </div>
 
             <button onclick="document.getElementById('professional-details').innerHTML = ''">
                 Close Profile
             </button>
+
         </div>
+
     `;
 }
 
