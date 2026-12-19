@@ -171,6 +171,21 @@ function toggleStatus(button) {
     }
 
 }
+    function deleteOpportunity(button) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this opportunity?"
+    );
+
+    if (confirmDelete) {
+
+        const card = button.closest(".opportunity-card");
+
+        card.remove();
+
+    }
+
+    }
 
 </script>
 </body>
