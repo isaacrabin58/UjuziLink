@@ -50,6 +50,7 @@ if (experience >= 2 && available && (hasPython || hasJavaScript)) {
 const ujuziProfessionals = [
     {
     name: "Rabin",
+    photo: "images/default-profile.png",
     profession: "Agricultural Biotechnologist",
     location: "Nairobi",
     skills: ["Crop Protection", "Python", "Soil Science"],
@@ -66,6 +67,7 @@ portfolio: [
 },
   {
     name: "James",
+    photo: "images/default-profile.png",
     profession: "Software Developer",
     location: "Nakuru",
     skills: ["JavaScript", "Python", "Web Development"],
@@ -76,6 +78,7 @@ portfolio: []
 },
    {
     name: "Mary",
+    photo: "images/default-profile.png",
     profession: "Electrical Technician",
     location: "Kisumu",
     skills: ["Electrical Installation", "Maintenance"],
