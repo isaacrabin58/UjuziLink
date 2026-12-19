@@ -108,9 +108,6 @@
 
             <p>Status: <span class="status">Open</span></p>
 
-<button onclick="toggleStatus(this)">
-    Close Opportunity
-</button>
 
             <button>Edit Opportunity</button>
 
@@ -145,6 +142,30 @@
     </section>
 
 </main>
+<script>
 
+function toggleStatus(button) {
+
+    const card = button.closest(".opportunity-card");
+
+    const status = card.querySelector(".status");
+
+    if (status.textContent.trim() === "Open") {
+
+        status.textContent = "Closed";
+
+        button.textContent = "Reopen Opportunity";
+
+    } else {
+
+        status.textContent = "Open";
+
+        button.textContent = "Close Opportunity";
+
+    }
+
+}
+
+</script>
 </body>
 </html>
