@@ -350,3 +350,104 @@ nav .signup {
     }
 
 }
+/* Professional Profile Details */
+
+.profile-details-card {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 20px;
+}
+
+.profile-header h2 {
+    color: #123c35;
+    margin-bottom: 5px;
+}
+
+.profile-header h3 {
+    margin: 5px 0;
+    color: #555;
+}
+
+.availability-badge {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.available {
+    background: #d9f5e5;
+    color: #16845b;
+}
+
+.unavailable {
+    background: #ffe0e0;
+    color: #b22222;
+}
+
+.profile-information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.profile-info-item {
+    background: #f5f8f7;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.profile-skills,
+.profile-portfolio {
+    margin-top: 25px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.skill-tag {
+    background: #e0f2eb;
+    color: #123c35;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.portfolio-item {
+    background: #f5f8f7;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+}
+
+.portfolio-item a {
+    color: #16845b;
+    font-weight: bold;
+}
+
+@media(max-width: 600px) {
+    .profile-header {
+        flex-direction: column;
+    }
+
+    .profile-information {
+        grid-template-columns: 1fr;
+    }
+}
