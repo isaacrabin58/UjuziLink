@@ -260,6 +260,50 @@ function editOpportunity(button) {
     });
 
 }
+    document.getElementById("edit-form")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!currentEditingCard) {
+            return;
+        }
+
+        const newTitle =
+            document.getElementById("edit-title").value;
+
+        const newOrganisation =
+            document.getElementById("edit-organisation").value;
+
+        const newLocation =
+            document.getElementById("edit-location").value;
+
+        const newType =
+            document.getElementById("edit-type").value;
+
+        const paragraphs =
+            currentEditingCard.querySelectorAll("p");
+
+        currentEditingCard.querySelector("h3").textContent =
+            newTitle;
+
+        paragraphs[0].innerHTML =
+            "<strong>Organisation:</strong> " + newOrganisation;
+
+        paragraphs[1].innerHTML =
+            "<strong>Location:</strong> " + newLocation;
+
+        paragraphs[2].innerHTML =
+            "<strong>Type:</strong> " + newType;
+
+        document.getElementById("edit-section").style.display =
+            "none";
+
+        currentEditingCard = null;
+
+        alert("Opportunity updated successfully!");
+
+    });
     
 </script>
 </body>
