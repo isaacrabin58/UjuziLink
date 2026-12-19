@@ -274,3 +274,79 @@ nav .signup {
     }
 
 }
+/* Professional Search Interface */
+
+.professional-search-panel {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.search-container button {
+    width: auto;
+    padding: 12px 25px;
+    margin: 0;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.filter-container label {
+    font-weight: bold;
+    color: #123c35;
+}
+
+.filter-container select {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    background: white;
+    font-size: 15px;
+}
+
+@media(max-width: 600px) {
+
+    .professional-search-panel {
+        padding: 15px;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    .search-container button {
+        width: 100%;
+    }
+
+    .filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
