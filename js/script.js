@@ -207,11 +207,21 @@ function viewProfile(name) {
 
                             <div class="portfolio-item">
 
-                                <h4>${item.title}</h4>
+                               <h4>${item.title}</h4>
 
-                                <p>${item.description}</p>
+<p>${item.description}</p>
 
-                                <p><strong>Type:</strong> ${item.type}</p>
+<p><strong>Type:</strong> ${item.type}</p>
+
+${
+    item.mediaUrl
+    ? item.mediaType === "image"
+        ? `<img src="${item.mediaUrl}" class="portfolio-media" alt="${item.title}">`
+        : item.mediaType === "video"
+            ? `<video src="${item.mediaUrl}" class="portfolio-media" controls></video>`
+            : ""
+    : ""
+} 
 
                                 <a href="${item.link}" target="_blank" rel="noopener noreferrer">
                                     View Project →
