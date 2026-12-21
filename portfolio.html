@@ -74,6 +74,39 @@
 
 <section class="dashboard-card" style="margin-top: 25px;">
 
+    <h3>Edit Portfolio Item</h3>
+
+    <form id="edit-portfolio-form" style="display: none;">
+
+        <label for="edit-title">Project Title</label>
+        <input type="text" id="edit-title" required>
+
+        <label for="edit-description">Description</label>
+        <textarea id="edit-description" rows="4" required></textarea>
+
+        <label for="edit-type">Evidence Type</label>
+        <select id="edit-type" required>
+            <option value="Project">Project</option>
+            <option value="Certificate">Certificate</option>
+            <option value="Work Sample">Work Sample</option>
+            <option value="Achievement">Achievement</option>
+        </select>
+
+        <label for="edit-link">External Project Link</label>
+        <input type="url" id="edit-link">
+
+        <button type="submit">Save Changes</button>
+
+        <button type="button" onclick="cancelPortfolioEdit()">
+            Cancel
+        </button>
+
+    </form>
+
+</section>
+
+<section class="dashboard-card" style="margin-top: 25px;">
+
     <h3>My Portfolio Items</h3>
 
     <div id="portfolio-list">
