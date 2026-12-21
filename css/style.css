@@ -471,3 +471,12 @@ nav .signup {
         align-items: flex-start;
     }
 }
+.portfolio-media {
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin-top: 15px;
+    border-radius: 8px;
+    background: #f0f0f0;
+}
