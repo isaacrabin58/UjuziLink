@@ -13,7 +13,78 @@ const editPortfolioForm = document.getElementById("edit-portfolio-form");
 
 // ADD PORTFOLIO ITEM
 
-portfolioForm.addEventListener("submit", function(event) {
+editPortfolioForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (currentEditingIndex === null) return;
+
+    const item = portfolioItems[currentEditingIndex];
+
+    const newFile = document.getElementById("edit-portfolio-file").files[0];
+
+    const newMediaType = document.getElementById("edit-media-type").value;
+
+
+    // Validate replacement media
+
+    if (newFile) {
+
+        if (!newMediaType) {
+            alert("Please select the replacement media type.");
+            return;
+        }
+
+        if (newMediaType === "image" && !newFile.type.startsWith("image/")) {
+            alert("Please select an image file.");
+            return;
+        }
+
+        if (newMediaType === "video" && !newFile.type.startsWith("video/")) {
+            alert("Please select a video file.");
+            return;
+        }
+
+    }
+
+
+    // Update project information
+
+    item.title = document.getElementById("edit-title").value;
+
+    item.description = document.getElementById("edit-description").value;
+
+    item.type = document.getElementById("edit-type").value;
+
+    item.link = document.getElementById("edit-link").value;
+
+
+    // Replace existing media if a new file is selected
+
+    if (newFile) {
+
+        if (item.mediaUrl) {
+            URL.revokeObjectURL(item.mediaUrl);
+        }
+
+        item.mediaUrl = URL.createObjectURL(newFile);
+
+        item.mediaType = newMediaType;
+
+    }
+
+
+    displayPortfolio();
+
+    editPortfolioForm.reset();
+
+    editPortfolioForm.style.display = "none";
+
+    currentEditingIndex = null;
+
+    portfolioMessage.textContent = "Portfolio item updated successfully.";
+
+});
 
     event.preventDefault();
 
