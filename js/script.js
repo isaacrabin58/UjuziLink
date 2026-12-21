@@ -62,7 +62,9 @@ portfolio: [
         title: "Farm Profit Calculator",
         description: "A Python application for calculating farm profitability.",
         type: "Project",
-        link: "https://github.com/isaacrabin58"
+        link: "https://github.com/isaacrabin58",
+        mediaType: "image",
+        mediaUrl: ""
     }]
 },
   {
