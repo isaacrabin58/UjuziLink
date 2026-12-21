@@ -176,40 +176,22 @@ function editPortfolio(index) {
 
     const item = portfolioItems[index];
 
-    const newTitle = prompt("Edit project title:", item.title);
+    currentEditingIndex = index;
 
-    if (newTitle === null) return;
+    document.getElementById("edit-title").value = item.title;
 
-    const newDescription = prompt("Edit description:", item.description);
+    document.getElementById("edit-description").value = item.description;
 
-    if (newDescription === null) return;
+    document.getElementById("edit-type").value = item.type;
 
-    const newType = prompt("Edit evidence type:", item.type);
+    document.getElementById("edit-link").value = item.link;
 
-    if (newType === null) return;
+    editPortfolioForm.style.display = "block";
 
-    const newLink = prompt("Edit project link:", item.link);
-
-    if (newLink === null) return;
-
-
-    if (!newTitle.trim() || !newDescription.trim() || !newType.trim()) {
-        alert("Title, description and evidence type cannot be empty.");
-        return;
-    }
-
-    item.title = newTitle.trim();
-
-    item.description = newDescription.trim();
-
-    item.type = newType.trim();
-
-    item.link = newLink.trim();
-
-
-    displayPortfolio();
-
-    portfolioMessage.textContent = "Portfolio item updated successfully.";
+    editPortfolioForm.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 
 }
 
