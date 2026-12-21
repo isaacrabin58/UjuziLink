@@ -247,3 +247,13 @@ editPortfolioForm.addEventListener("submit", function(event) {
     portfolioMessage.textContent = "Portfolio item updated successfully.";
 
 });
+
+function cancelPortfolioEdit() {
+
+    editPortfolioForm.reset();
+
+    editPortfolioForm.style.display = "none";
+
+    currentEditingIndex = null;
+
+}
