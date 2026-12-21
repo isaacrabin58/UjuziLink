@@ -6,6 +6,9 @@ const portfolioList = document.getElementById("portfolio-list");
 const portfolioMessage = document.getElementById("portfolio-message");
 
 let portfolioItems = [];
+let currentEditingIndex = null;
+
+const editPortfolioForm = document.getElementById("edit-portfolio-form");
 
 
 // ADD PORTFOLIO ITEM
