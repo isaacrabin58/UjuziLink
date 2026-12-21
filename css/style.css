@@ -525,3 +525,34 @@ nav .signup {
     font-weight: bold;
     margin-top: 20px;
 }
+/* Edit Portfolio Form */
+
+#edit-portfolio-form {
+    margin-top: 20px;
+}
+
+#edit-portfolio-form label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #123c35;
+}
+
+#edit-portfolio-form input,
+#edit-portfolio-form textarea,
+#edit-portfolio-form select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+#edit-portfolio-form button {
+    width: 100%;
+    margin-top: 15px;
+}
