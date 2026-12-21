@@ -95,6 +95,22 @@
         <label for="edit-link">External Project Link</label>
         <input type="url" id="edit-link">
 
+        <label for="edit-media-type">Replacement Media Type</label>
+
+<select id="edit-media-type">
+    <option value="">Keep Existing Media</option>
+    <option value="image">Image</option>
+    <option value="video">Video</option>
+</select>
+
+<label for="edit-portfolio-file">Replace Photo or Video</label>
+
+<input
+    type="file"
+    id="edit-portfolio-file"
+    accept="image/*,video/*"
+>
+
         <button type="submit">Save Changes</button>
 
         <button type="button" onclick="cancelPortfolioEdit()">
