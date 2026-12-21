@@ -220,3 +220,30 @@ function deletePortfolio(index) {
     portfolioMessage.textContent = "Portfolio item deleted successfully.";
 
 }
+editPortfolioForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (currentEditingIndex === null) return;
+
+    const item = portfolioItems[currentEditingIndex];
+
+    item.title = document.getElementById("edit-title").value;
+
+    item.description = document.getElementById("edit-description").value;
+
+    item.type = document.getElementById("edit-type").value;
+
+    item.link = document.getElementById("edit-link").value;
+
+    displayPortfolio();
+
+    editPortfolioForm.reset();
+
+    editPortfolioForm.style.display = "none";
+
+    currentEditingIndex = null;
+
+    portfolioMessage.textContent = "Portfolio item updated successfully.";
+
+});
