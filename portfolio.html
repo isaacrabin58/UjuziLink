@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>My Portfolio | UjuziLink</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head><body><header>
+    <div class="header-container">
+        <div class="brand">
+            <h1>UjuziLink</h1>
+            <p>Skills. Opportunities. Connections.</p>
+        </div>    <nav>
+        <a href="index.html">Home</a>
+        <a href="professional-dashboard.html">Dashboard</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</div>
+
+</header><main class="dashboard-container"><section class="dashboard-header">
+    <h2>My Professional Portfolio</h2>
+    <p>Demonstrate your skills through practical evidence.</p>
+</section>
+
+<p>
+    <a href="professional-dashboard.html">← Back to Dashboard</a>
+</p>
+
+<section class="dashboard-card">
+
+    <h3>Add Portfolio Evidence</h3>
+
+    <form id="portfolio-form">
+
+        <label for="project-title">Project Title</label>
+        <input type="text" id="project-title" required>
+
+        <label for="project-description">Description</label>
+        <textarea id="project-description" rows="4" required></textarea>
+
+        <label for="project-type">Evidence Type</label>
+        <select id="project-type" required>
+            <option value="">Select evidence type</option>
+            <option value="Project">Project</option>
+            <option value="Certificate">Certificate</option>
+            <option value="Work Sample">Work Sample</option>
+            <option value="Achievement">Achievement</option>
+        </select>
+
+        <label for="media-type">Media Type</label>
+        <select id="media-type" required>
+            <option value="">Select media type</option>
+            <option value="image">Image</option>
+            <option value="video">Video</option>
+        </select>
+
+        <label for="portfolio-file">Upload Photo or Video</label>
+        <input
+            type="file"
+            id="portfolio-file"
+            accept="image/*,video/*"
+        >
+
+        <label for="project-link">External Project Link (Optional)</label>
+        <input type="url" id="project-link">
+
+        <button type="submit">Add Portfolio Item</button>
+
+    </form>
+
+    <p id="portfolio-message"></p>
+
+</section>
+
+<section class="dashboard-card" style="margin-top: 25px;">
+
+    <h3>My Portfolio Items</h3>
+
+    <div id="portfolio-list">
+        <p>No portfolio items added yet.</p>
+    </div>
+
+</section>
+
+</main><script src="js/portfolio.js"></script></body>
+</html>
