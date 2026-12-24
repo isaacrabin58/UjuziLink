@@ -1,17 +1,197 @@
-
 const portfolioForm = document.getElementById("portfolio-form");
-
 const portfolioList = document.getElementById("portfolio-list");
-
 const portfolioMessage = document.getElementById("portfolio-message");
+
+const editPortfolioForm = document.getElementById("edit-portfolio-form");
 
 let portfolioItems = [];
 let currentEditingIndex = null;
 
-const editPortfolioForm = document.getElementById("edit-portfolio-form");
+
+// 1. ADD PORTFOLIO ITEM
+
+portfolioForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const title = document.getElementById("project-title").value;
+    const description = document.getElementById("project-description").value;
+    const type = document.getElementById("project-type").value;
+    const mediaType = document.getElementById("media-type").value;
+    const file = document.getElementById("portfolio-file").files[0];
+    const link = document.getElementById("project-link").value;
+
+    if (file && mediaType === "image" && !file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        return;
+    }
+
+    if (file && mediaType === "video" && !file.type.startsWith("video/")) {
+        alert("Please select a video file.");
+        return;
+    }
+
+    const mediaUrl = file ? URL.createObjectURL(file) : "";
+
+    const portfolioItem = {
+        title: title,
+        description: description,
+        type: type,
+        mediaType: mediaType,
+        mediaUrl: mediaUrl,
+        link: link
+    };
+
+    portfolioItems.push(portfolioItem);
+
+    displayPortfolio();
+
+    portfolioForm.reset();
+
+    portfolioMessage.textContent = "Portfolio item added successfully.";
+
+});
 
 
-// ADD PORTFOLIO ITEM
+// 2. DISPLAY PORTFOLIO ITEMS
+
+function displayPortfolio() {
+
+    portfolioList.innerHTML = "";
+
+    if (portfolioItems.length === 0) {
+        portfolioList.textContent = "No portfolio items added yet.";
+        return;
+    }
+
+    portfolioItems.forEach(function(item, index) {
+
+        const card = document.createElement("div");
+        card.className = "portfolio-item";
+
+        const title = document.createElement("h4");
+        title.textContent = item.title;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        const type = document.createElement("p");
+        type.textContent = "Type: " + item.type;
+
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(type);
+
+
+        // DISPLAY IMAGE
+
+        if (item.mediaUrl && item.mediaType === "image") {
+
+            const image = document.createElement("img");
+
+            image.src = item.mediaUrl;
+            image.className = "portfolio-media";
+            image.alt = item.title;
+
+            card.appendChild(image);
+        }
+
+
+        // DISPLAY VIDEO
+
+        if (item.mediaUrl && item.mediaType === "video") {
+
+            const video = document.createElement("video");
+
+            video.src = item.mediaUrl;
+            video.className = "portfolio-media";
+            video.controls = true;
+
+            card.appendChild(video);
+        }
+
+
+        // PROJECT LINK
+
+        if (item.link) {
+
+            const projectLink = document.createElement("a");
+
+            projectLink.href = item.link;
+            projectLink.textContent = "View Project";
+            projectLink.target = "_blank";
+            projectLink.rel = "noopener noreferrer";
+
+            card.appendChild(projectLink);
+        }
+
+
+        // EDIT BUTTON
+
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+
+        editButton.addEventListener("click", function() {
+            editPortfolio(index);
+        });
+
+
+        // DELETE BUTTON
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function() {
+            deletePortfolio(index);
+        });
+
+        card.appendChild(editButton);
+        card.appendChild(deleteButton);
+
+        portfolioList.appendChild(card);
+
+    });
+
+}
+
+
+// 3. OPEN EDIT FORM
+
+function editPortfolio(index) {
+
+    const item = portfolioItems[index];
+
+    currentEditingIndex = index;
+
+    document.getElementById("edit-title").value = item.title;
+
+    document.getElementById("edit-description").value = item.description;
+
+    document.getElementById("edit-type").value = item.type;
+
+    document.getElementById("edit-link").value = item.link;
+
+    editPortfolioForm.reset();
+
+    // Restore the existing project details after resetting
+    document.getElementById("edit-title").value = item.title;
+    document.getElementById("edit-description").value = item.description;
+    document.getElementById("edit-type").value = item.type;
+    document.getElementById("edit-link").value = item.link;
+
+    editPortfolioForm.style.display = "block";
+
+    editPortfolioForm.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+// 4. SAVE EDITED PORTFOLIO ITEM
 
 editPortfolioForm.addEventListener("submit", function(event) {
 
@@ -26,7 +206,7 @@ editPortfolioForm.addEventListener("submit", function(event) {
     const newMediaType = document.getElementById("edit-media-type").value;
 
 
-    // Validate replacement media
+    // VALIDATE REPLACEMENT MEDIA
 
     if (newFile) {
 
@@ -48,7 +228,7 @@ editPortfolioForm.addEventListener("submit", function(event) {
     }
 
 
-    // Update project information
+    // UPDATE PROJECT DETAILS
 
     item.title = document.getElementById("edit-title").value;
 
@@ -59,7 +239,7 @@ editPortfolioForm.addEventListener("submit", function(event) {
     item.link = document.getElementById("edit-link").value;
 
 
-    // Replace existing media if a new file is selected
+    // REPLACE MEDIA IF NEW FILE IS SELECTED
 
     if (newFile) {
 
@@ -86,188 +266,21 @@ editPortfolioForm.addEventListener("submit", function(event) {
 
 });
 
-    event.preventDefault();
 
-    const title = document.getElementById("project-title").value;
+// 5. CANCEL EDITING
 
-    const description = document.getElementById("project-description").value;
+function cancelPortfolioEdit() {
 
-    const type = document.getElementById("project-type").value;
+    editPortfolioForm.reset();
 
-    const mediaType = document.getElementById("media-type").value;
+    editPortfolioForm.style.display = "none";
 
-    const fileInput = document.getElementById("portfolio-file");
-
-    const link = document.getElementById("project-link").value;
-
-    const file = fileInput.files[0];
-
-
-    if (file && mediaType === "image" && !file.type.startsWith("image/")) {
-        alert("Please select an image file.");
-        return;
-    }
-
-    if (file && mediaType === "video" && !file.type.startsWith("video/")) {
-        alert("Please select a video file.");
-        return;
-    }
-
-
-    const mediaUrl = file ? URL.createObjectURL(file) : "";
-
-
-    const portfolioItem = {
-        title: title,
-        description: description,
-        type: type,
-        mediaType: mediaType,
-        mediaUrl: mediaUrl,
-        link: link
-    };
-
-
-    portfolioItems.push(portfolioItem);
-
-    displayPortfolio();
-
-    portfolioForm.reset();
-
-    portfolioMessage.textContent = "Portfolio item added successfully.";
-
-});
-
-
-// DISPLAY PORTFOLIO ITEMS
-
-function displayPortfolio() {
-
-    portfolioList.innerHTML = "";
-
-    if (portfolioItems.length === 0) {
-        portfolioList.textContent = "No portfolio items added yet.";
-        return;
-    }
-
-    portfolioItems.forEach(function(item, index) {
-
-        const card = document.createElement("div");
-
-        card.className = "portfolio-item";
-
-
-        const title = document.createElement("h4");
-        title.textContent = item.title;
-
-        const description = document.createElement("p");
-        description.textContent = item.description;
-
-        const type = document.createElement("p");
-        type.textContent = "Type: " + item.type;
-
-        card.appendChild(title);
-        card.appendChild(description);
-        card.appendChild(type);
-
-
-        if (item.mediaUrl && item.mediaType === "image") {
-
-            const image = document.createElement("img");
-
-            image.src = item.mediaUrl;
-            image.className = "portfolio-media";
-            image.alt = item.title;
-
-            card.appendChild(image);
-
-        }
-
-        if (item.mediaUrl && item.mediaType === "video") {
-
-            const video = document.createElement("video");
-
-            video.src = item.mediaUrl;
-            video.className = "portfolio-media";
-            video.controls = true;
-
-            card.appendChild(video);
-
-        }
-
-
-        if (item.link) {
-
-            const link = document.createElement("a");
-
-            link.href = item.link;
-            link.textContent = "View Project";
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-
-            card.appendChild(link);
-
-        }
-
-
-        // EDIT BUTTON
-
-        const editButton = document.createElement("button");
-
-        editButton.textContent = "Edit";
-
-        editButton.addEventListener("click", function() {
-            editPortfolio(index);
-        });
-
-
-        // DELETE BUTTON
-
-        const deleteButton = document.createElement("button");
-
-        deleteButton.textContent = "Delete";
-
-        deleteButton.addEventListener("click", function() {
-            deletePortfolio(index);
-        });
-
-
-        card.appendChild(editButton);
-        card.appendChild(deleteButton);
-
-        portfolioList.appendChild(card);
-
-    });
+    currentEditingIndex = null;
 
 }
 
 
-// EDIT PORTFOLIO ITEM
-
-function editPortfolio(index) {
-
-    const item = portfolioItems[index];
-
-    currentEditingIndex = index;
-
-    document.getElementById("edit-title").value = item.title;
-
-    document.getElementById("edit-description").value = item.description;
-
-    document.getElementById("edit-type").value = item.type;
-
-    document.getElementById("edit-link").value = item.link;
-
-    editPortfolioForm.style.display = "block";
-
-    editPortfolioForm.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-
-}
-
-
-// DELETE PORTFOLIO ITEM
+// 6. DELETE PORTFOLIO ITEM
 
 function deletePortfolio(index) {
 
@@ -276,7 +289,6 @@ function deletePortfolio(index) {
     );
 
     if (!confirmDelete) return;
-
 
     const item = portfolioItems[index];
 
@@ -289,42 +301,5 @@ function deletePortfolio(index) {
     displayPortfolio();
 
     portfolioMessage.textContent = "Portfolio item deleted successfully.";
-
-}
-editPortfolioForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    if (currentEditingIndex === null) return;
-
-    const item = portfolioItems[currentEditingIndex];
-
-    item.title = document.getElementById("edit-title").value;
-
-    item.description = document.getElementById("edit-description").value;
-
-    item.type = document.getElementById("edit-type").value;
-
-    item.link = document.getElementById("edit-link").value;
-
-    displayPortfolio();
-
-    editPortfolioForm.reset();
-
-    editPortfolioForm.style.display = "none";
-
-    currentEditingIndex = null;
-
-    portfolioMessage.textContent = "Portfolio item updated successfully.";
-
-});
-
-function cancelPortfolioEdit() {
-
-    editPortfolioForm.reset();
-
-    editPortfolioForm.style.display = "none";
-
-    currentEditingIndex = null;
 
 }
